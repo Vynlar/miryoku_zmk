@@ -1,0 +1,18 @@
+# Temporary debug workflow: same as my_cornish_zen.yml but with USB
+# serial logging enabled so split-connection logs can be captured.
+
+name: 'Debug Corneish Zen (USB logging)'
+on: workflow_dispatch
+jobs:
+  build:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '[
+        "corneish_zen_v2_left","corneish_zen_v2_right"
+      ]'
+      alphas: '["qwerty"]'
+      nav: '["vi"]'
+      clipboard: '["mac"]'
+      kconfig: '["CONFIG_ZMK_POINTING=y\nCONFIG_ZMK_DISPLAY_HIDE_MOMENTARY_LAYERS=y\nCONFIG_CUSTOM_WIDGET_LAYER_STATUS_HIDE_HEADING=y\nCONFIG_CUSTOM_WIDGET_LOGO_IMAGE_MIRYOKU=y\nCONFIG_IL0323_INVERT=y\nCONFIG_ZMK_USB_LOGGING=y\nCONFIG_LOG_BUFFER_SIZE=32768\nCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000"]'
+      branches: '["zmkfirmware/zmk/v0.3-branch caksoylar/zmk/caksoylar/zen-v1+v2"]'
