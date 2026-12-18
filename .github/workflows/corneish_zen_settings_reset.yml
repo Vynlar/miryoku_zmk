@@ -1,0 +1,21 @@
+# Copyright 2023 Manna Harbour
+# https://github.com/manna-harbour/miryoku
+
+# Builds a settings-reset firmware for both halves of the Corne-ish Zen v2.
+# Flash each half with its reset image, then flash the normal firmware again.
+# This uses CONFIG_ZMK_SETTINGS_RESET_ON_START so the whole settings partition
+# (including split peripheral addresses) is erased, unlike the old 2021
+# LowProKB settings-reset firmware.
+
+name: 'Corneish Zen Settings Reset'
+on: workflow_dispatch
+jobs:
+  build:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '[
+        "corneish_zen_v2_left","corneish_zen_v2_right"
+      ]'
+      kconfig: '["CONFIG_ZMK_SETTINGS_RESET_ON_START=y"]'
+      branches: '["zmkfirmware/zmk/v0.3-branch caksoylar/zmk/caksoylar/zen-v1+v2"]'
